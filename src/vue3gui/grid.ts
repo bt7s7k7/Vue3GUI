@@ -49,7 +49,7 @@ export function grid() {
 
             return this
         },
-        /** Sets the `grid-auto-column` property.
+        /** Sets the `grid-auto-columns` property.
          * Number values are multipliers for the `--size-int` CSS variable, string variables are copied verbatim
          * (you can use `<>fr` for fill and `auto` for fit). All values are concatenated by a space.
         */

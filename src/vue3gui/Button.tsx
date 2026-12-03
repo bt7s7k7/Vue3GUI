@@ -99,8 +99,8 @@ export const Button = eventDecorator(defineComponent({
                                 { type: "button" }),
                     ...(disabled ? { disabled: true } : {}),
                     ...(props.replace ? { replace: true } : {}),
-                    onClick: (event: MouseEvent) => { event.stopPropagation(); ctx.emit("click", event) },
-                    onMousedown: (event: MouseEvent) => { event.stopPropagation(); ctx.emit("mouseDown", event) },
+                    onClick: (event: MouseEvent) => { event.stopPropagation(); !props.href && event.preventDefault(); ctx.emit("click", event) },
+                    onMousedown: (event: MouseEvent) => { event.stopPropagation(); !props.href && event.preventDefault(); ctx.emit("mouseDown", event) },
                 },
                 {
                     default: (props.label || props.icon) ? (

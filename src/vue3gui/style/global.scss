@@ -23,12 +23,12 @@ body {
     flex: 1 1;
 }
 
-h1, h2 {
+h1, .as-h1, h2, .as-h2 {
     font-weight: 300;
     margin: calc(4 * var(--size-int)) 0 calc(2 * var(--size-int)) 0;
 }
 
-h3 {
+h3, .as-h3 {
     font-weight: 400;
 }
 

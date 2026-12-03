@@ -232,12 +232,12 @@ function makeDynamicEmitter(callback: (key: typeof DYNAMICS_EMITTER_KEY, emitter
 
             return Object.assign(ret, { result })
         },
-        listPrompt<T extends any[]>(items: T, options: BaseOptions & { label?: (v: T[number]) => string | string[] } = {}) {
+        listPrompt<T extends any[]>(items: T, options: BaseOptions & { label?: (v: T[number]) => any | any[] } = {}) {
             return new Promise<T[number] | null>(resolve => {
                 const result = ref(null) as Ref<T[number] | null>
-                const itemList: { label: string[], value: T[number] }[] = items
+                const itemList: { label: any[], value: T[number] }[] = items
                     .map(v => ({ label: options.label?.(v) ?? v.toString(), value: v }))
-                    .map(v => ({ value: v.value, label: typeof v.label == "string" ? [v.label] : v.label }))
+                    .map(v => ({ value: v.value, label: !Array.isArray(v.label) ? [v.label] : v.label }))
 
                 const component = defineComponent({
                     name: "ListPrompt",

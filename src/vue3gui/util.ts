@@ -294,6 +294,8 @@ export function useLocalStorageValue<T = string>(key: string, {
     store = ref<T>(defaultValue) as Ref<T>,
     serialize = (v => v) as (value: T) => string,
     deserialize = (v => v) as (value: string) => T | null,
+    onBeforeChange = null as (() => void) | null,
+    onAfterChange = null as (() => void) | null,
     watchOptions = undefined as undefined | WatchOptions
 } = {}) {
     const existing = localStorage.getItem(key)
@@ -305,7 +307,9 @@ export function useLocalStorageValue<T = string>(key: string, {
     }
 
     watch(store, value => {
+        onBeforeChange?.()
         localStorage.setItem(key, serialize(value))
+        onAfterChange?.()
     }, watchOptions)
 
     return store
